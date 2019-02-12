@@ -38,6 +38,7 @@ RTOS API Calls
     int scheduleOneShotDelayedTask(void* Callback, void* Structure, int Delay) { ... }
     boolean killTask(int PID) { ... }
 
+Each of addPeriodicTask, scheduleOneShotTask, and scheduleOneShotDelayed task must return the PID of the new task. The killTask API call must return if the task was removed successfully or not. 
 
 ### Glossary:
 #### TIME
