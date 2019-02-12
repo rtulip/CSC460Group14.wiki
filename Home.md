@@ -18,7 +18,7 @@ RTOS Main Loop
 
             }
 
-        } else if (EVENT_QUEUE.EMPTY() == false) {
+        } else if (IS_EMPTY(EVENT_QUEUE) == false) {
             AVAILABLE_TIME = PEEK(PERIODIC_QUEUE).TIME_SCHEDULED - TIME - OVERHEAD BUFFER
     	
             PID = FIND(EVENT_QUEUE,AVAILABLE_TIME)
