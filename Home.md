@@ -30,6 +30,14 @@ RTOS Main Loop
 	    }
 	}
 
+### API:
+RTOS API Calls
+    
+    int addPeriodicTask(void* Callback, void* Structure, int Period, int Offset) { ... } 
+    int scheduleOneShotTask(void* Callback, void* Structure, int Priority) { ... }
+    int scheduleOneShotDelayedTask(void* Callback, void* Structure, int Delay) { ... }
+    boolean killTask(int PID) { ... }
+
 
 ### Glossary:
 #### TIME
