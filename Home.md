@@ -8,27 +8,29 @@ Here is the rough outline of the RTOS we're creating for project 2.
 RTOS Main Loop 
     
     Loop {
-        if (TIME <= PERIODIC_QUEUE.PEEK().TIME_SCHEDULED){
+        if (TIME <= PERIODIC_QUEUE.PEEK().TIME_SCHEDULED) {
             JOB = PERIODIC_QUEUE.DEQUEUE()
-    	    JOB.RUN()
-    		
-    	    if (JOB.PRIORITY == PERIODIC){
+            JOB.RUN()
+
+            if (JOB.PRIORITY == PERIODIC) {
     			
-    		PERIODIC_QUEUE.REQUEUE(JOB)
-    		
-    	    }
-    	} else if (EVENT_QUEUE.EMPTY() == false) {
-    		AVAILABLE_TIME = PERIODIC_QUEUE.PEEK().TIME_SCHEDULED - TIME - OVERHEAD BUFFER
+                PERIODIC_QUEUE.REQUEUE(JOB)
+
+            }
+
+        } else if (EVENT_QUEUE.EMPTY() == false) {
+            AVAILABLE_TIME = PERIODIC_QUEUE.PEEK().TIME_SCHEDULED - TIME - OVERHEAD BUFFER
     	
-    		PID = EVENT_QUEUE.FIND(AVAILABLE_TIME)
-    		JOB = EVENT_QUEUE.DEQUEUE(PID)
+            PID = EVENT_QUEUE.FIND(AVAILABLE_TIME)
+            JOB = EVENT_QUEUE.DEQUEUE(PID)
     	
-    		JOB.RUN()
+            JOB.RUN()
     	
-    	} else {
-    		//todo
-	    }
-	}
+        } else {
+            //todo
+        }
+    }
+
 
 ### API:
 RTOS API Calls
