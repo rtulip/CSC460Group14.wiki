@@ -31,7 +31,13 @@ RTOS Main Loop
 	}
 
 
-### About the Queues:
-#### PERIODIC_QUEUE:
+### Glossary:
+#### TIME
+The current time as monitored by the system
+
+#### PERIODIC_QUEUE
 This is a queue responsible for scheduling all periodic & time sensitive tasks. For a project larger than 
-this, a priority queue would be ideal, as it would be efficient to enqueue a task into the proper position in the queue based on the wait time.   
+this, a priority queue would be ideal, as it would be efficient to enqueue a task into the proper position in the queue based on the wait time.
+
+#### EVENT_QUEUE
+This is a queue responsible for scheduling all non-periodic tasks. Scheduling would be based purely on priority, thus this would ideally be another implementation of a priority queue. 
