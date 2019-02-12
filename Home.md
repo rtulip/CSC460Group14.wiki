@@ -1,3 +1,10 @@
+# Project 2 Overview
+## Introduction
+For CSC 460 at UVic, we need to create a variation on a TTA Scheduler which incorporates interrupts, non-periodic tasks, and task instances. This is an overview of our approach to the problem.
+
+## RTOS Planning & Design
+Here is the rough outline of the RTOS we're creating for project 2.
+
 RTOS Main Loop 
     
     Loop {
@@ -22,3 +29,9 @@ RTOS Main Loop
     		//todo
 	    }
 	}
+
+
+### About the Queues:
+#### PERIODIC_QUEUE:
+This is a queue responsible for scheduling all periodic & time sensitive tasks. For a project larger than 
+this, a priority queue would be ideal, as it would be efficient to enqueue a task into the proper position in the queue based on the wait time.   
