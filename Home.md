@@ -35,12 +35,12 @@ RTOS Main Loop
 ### API:
 RTOS API Calls
     
-    int addPeriodicTask(void* Callback, void* Structure, int Period, int Offset) { ... } 
-    int scheduleOneShotTask(void* Callback, void* Structure, int Priority) { ... }
-    int scheduleOneShotDelayedTask(void* Callback, void* Structure, int Delay) { ... }
-    boolean killTask(int PID) { ... }
+    int addTask(void* Callback, void* Structure, int Period, int Offset) { ... } 
+    int scheduleEvent(void* Callback, void* Structure, int Priority) { ... }
+    int scheduleDelayedEvent(void* Callback, void* Structure, int Delay) { ... }
+    boolean killEvent(int PID) { ... }
 
-Each of addPeriodicTask, scheduleOneShotTask, and scheduleOneShotDelayed task must return the PID of the new task. The killTask API call must return if the task was removed successfully or not. 
+Each of addTask, scheduleEvent, and scheduleDelayedEvent must return the PID of the new task. The killEvent API call must return if the task was removed successfully or not. 
 
 ### Glossary:
 #### TIME
